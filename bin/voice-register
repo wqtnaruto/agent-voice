@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+base="$HOME/.local/share/agent-voice"
+if [ ! -x "$base/.venv/bin/python" ]; then
+    echo '{"ok":false,"error":"请先按 SKILL.md 的说明安装 Agent Voice。"}' >&2
+    exit 1
+fi
+export PATH="$base/bin:$PATH"
+exec "$base/.venv/bin/python" "$base/cli.py" "${0##*/}" "$@"
