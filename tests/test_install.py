@@ -24,7 +24,7 @@ class InstallationTest(unittest.TestCase):
             (base / "bin").mkdir(parents=True)
             (base / ".venv/bin").mkdir(parents=True)
             (base / ".venv/bin/python").symlink_to(sys.executable)
-            for name in ("SKILL.md", "setup.sh", "requirements.txt", "checksums.json",
+            for name in ("LICENSE", "SKILL.md", "setup.sh", "requirements.txt", "checksums.json",
                          "install.py", "cli.py", "prepare.py", "bin/voice-register"):
                 shutil.copyfile(install.SOURCE / name, source / name)
             for path in (install.SOURCE / "voice").glob("*.py"):
@@ -47,7 +47,19 @@ class InstallationTest(unittest.TestCase):
             help_text = subprocess.check_output([base / "bin/voice-generate", "--help"], env=env, cwd=home, stderr=subprocess.STDOUT)
             self.assertIn(b"--voice", help_text)
             self.assertEqual((voice / "reference.wav").read_bytes(), b"existing")
+            self.assertEqual((base / "LICENSE").read_bytes(), (install.SOURCE / "LICENSE").read_bytes())
             self.assertFalse(target.exists())
+
+    def test_skill_includes_license(self) -> None:
+        with TemporaryDirectory() as temp:
+            home = Path(temp)
+            target = home / ".codex/skills/agent-voice"
+            with patch.object(install, "copy_program"), patch.object(subprocess, "run"), patch.object(
+                subprocess, "check_output", return_value='{"voices":[]}'
+            ):
+                install.install(home, target)
+            for item in ("SKILL.md", "LICENSE"):
+                self.assertEqual((target / item).read_bytes(), (install.SOURCE / item).read_bytes())
 
     def test_native_output_never_enters_cli_json(self) -> None:
         script = """

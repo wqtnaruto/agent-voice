@@ -1,5 +1,7 @@
 # Agent Voice
 
+[![MIT 许可证](https://img.shields.io/badge/License-MIT-2f855a.svg)](LICENSE)
+
 在 Apple 芯片 Mac 上用 GPT-SoVITS 给视频配音。给助手一段已获授权的录音，注册一次音色，之后就能按名字生成旁白、字幕和分镜时间表。改稿时只需重配变化的句子。
 
 [下载安装包](https://github.com/wqtnaruto/agent-voice/releases/latest/download/agent-voice.zip) · [使用示例](#安装后可以这样说) · [技能说明](SKILL.md)
@@ -61,5 +63,11 @@ Claude Code、Qoder 和 WorkBuddy 提供本地安装入口，尚未在对应客�
 共享程序、模型和音色库保存在 `~/.local/share/agent-voice/`。音色在其中的 `voices/<音色名>/`，生成结果保存在指定的视频项目中。重装技能不会把个人音色打包到仓库。请只使用本人或已获授权的录音。
 
 [设计取舍](设计取舍.md)记录了实现时补充的选择和备选方案。
+
+## 许可证
+
+Agent Voice 的项目代码与文档采用 [MIT 许可证](LICENSE)。你可以使用、修改、分发和商用。分发副本或实质性部分时，请保留版权声明和完整许可文本。
+
+第三方软件、模型权重和词典分别适用各自的许可条款。本项目的 MIT 许可证不授予使用他人录音或克隆他人声音的权利。
 
 核心依赖为 [GPT-SoVITS 指定版本](https://github.com/RVC-Boss/GPT-SoVITS/tree/d7c2210da8c013e81a94bfc7b811a477c99fd506)、[配套预训练模型](https://huggingface.co/lj1995/GPT-SoVITS/tree/8f8857563c040d542de108a2c18b0425abd6c9c5)、[去混响和去回声模型](https://huggingface.co/lj1995/VoiceConversionWebUI/tree/e6d0c1a17da07c33557852f9dfa2bd44cc75737d/uvr5_weights)、[降噪模型](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speech-enhancement-models) 和 [Whisper](https://github.com/openai/whisper)。

@@ -13,7 +13,7 @@ def copy_program(base: Path) -> None:
     import imageio_ffmpeg
 
     (base / "voice").mkdir(exist_ok=True)
-    for item in ("cli.py", "install.py", "prepare.py", "checksums.json"):
+    for item in ("LICENSE", "cli.py", "install.py", "prepare.py", "checksums.json"):
         shutil.copyfile(SOURCE / item, base / item)
     for path in (SOURCE / "voice").glob("*.py"):
         shutil.copyfile(path, base / "voice" / path.name)
@@ -59,7 +59,8 @@ def install(base: Path, target: Path) -> None:
     voices = json.loads(result)["voices"]
     target.mkdir(parents=True, exist_ok=True)
     if SOURCE != target.resolve():
-        shutil.copyfile(SOURCE / "SKILL.md", target / "SKILL.md")
+        for item in ("SKILL.md", "LICENSE"):
+            shutil.copyfile(SOURCE / item, target / item)
     print(f"配音测试通过，已安装到 {target}。音色数量 {len(voices)}。")
 
 
